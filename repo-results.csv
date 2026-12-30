@@ -1,0 +1,10 @@
+ID,File,Step 1,Step 2,Where to look,Expected after scan 1,Expected after scan 2,Expected after scan 3,After scan 1,After scan 2,After scan 3,Pass or Fail
+R1,src/invoice_signer.py,RSA-2048 sign and check,ML-DSA-65,Readiness > Keys,Listed but not Done,Moving,Done,,,,
+R2,src/login_token.js,ECDSA P-256 sign only,ML-DSA-65,Readiness > Keys,Unknown (signer not linked to checker),Moving,Done,,,,
+R3,src/key_exchange.go,X25519,ML-KEM-768,Scans and Layers,Vulnerable,Not vulnerable,Not vulnerable,,,,
+R4,src/control_old_signer.py,RSA-3072,RSA-3072 (no change),Readiness > Keys,Listed but not Done,Same as scan 1,Same as scan 1,,,,
+R5,keys/payment_private.pem,RSA-2048 private key,Deleted,Priorities > Replace private keys that others can read,Critical (9 or more),Gone or going,Gone,,,,
+R6,certs/pay.pem,RSA-2048,ML-DSA-65,Priorities > Migrate code-located signing keys,Listed,Not listed,Not listed,,,,
+R7,certs/weak1024.pem,RSA-1024,Deleted,Priorities > Migrate code-located signing keys,Listed with Weak today,Gone or going,Gone,,,,
+R8,tests/test_rsa_sample.py,RSA in a test folder,No change,Priorities,Not ranked,Not ranked,Not ranked,,,,
+R9,k8s/istio.yaml,X25519,X25519MLKEM768,Post-quantum switch > Service meshes,Listed without post-quantum,Post-quantum curve shown,Post-quantum curve shown,,,,
