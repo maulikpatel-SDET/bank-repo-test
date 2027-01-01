@@ -3,4 +3,4 @@ kind: IstioOperator
 spec:
   meshConfig:
     tlsDefaults:
-      ecdhCurves: ["X25519"]
+      ecdhCurves: ["X25519MLKEM768"]

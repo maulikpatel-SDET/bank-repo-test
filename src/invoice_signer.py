@@ -1,18 +1,17 @@
-"""Demo Bank: signs an invoice and checks the signature. STEP 1: RSA-2048."""
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric import padding, rsa
+"""Demo Bank: signs an invoice and checks the signature. STEP 2: ML-DSA-65."""
+from cryptography.hazmat.primitives.asymmetric import mldsa
 
 
 def new_key():
-    return rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    return mldsa.MLDSA65PrivateKey.generate()
 
 
 def sign_invoice(key, invoice: bytes) -> bytes:
-    return key.sign(invoice, padding.PKCS1v15(), hashes.SHA256())
+    return key.sign(invoice)
 
 
 def check_invoice(public_key, signature: bytes, invoice: bytes) -> None:
-    public_key.verify(signature, invoice, padding.PKCS1v15(), hashes.SHA256())
+    public_key.verify(signature, invoice)
 
 
 if __name__ == "__main__":
